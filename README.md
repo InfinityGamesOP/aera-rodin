@@ -41,7 +41,9 @@ dopóki nie przejdzie testu na telefonie.
 ## Co jest zweryfikowane, a co nie
 - Zweryfikowane: testy jednostkowe łączenia recovery CPIO oraz zachowanie plików z rzeczywistych
   archiwów stock/AERA z buildu GitHub Actions.
-- Nieweryfikowane: uruchomienie recovery na fizycznym rodinie. Udany build nie gwarantuje, że
-  urządzenie uruchomi obraz. Przy błędzie budowy pobierz artefakt `build-logs` (build.log,
-  error.log) i dołącz go do zgłoszenia.
+- Znany problem: build z manifestu `aera-16.0` uruchamia bootloop na crDroid 17.0 (API 37).
+  Nie flashuj tego wydania. W upstream manifestu AERA dostępna jest tylko gałąź `aera-16.0`;
+  potrzebna jest zgodna wersja źródeł recovery albo diagnostyka logów z urządzenia.
+- Nieweryfikowane: uruchomienie recovery na fizycznym rodinie w innych konfiguracjach. Udany
+  build nie gwarantuje, że urządzenie uruchomi obraz.
 - Odszyfrowanie /data na MT6899 zwykle wymaga dodatkowych bibliotek keymint ze stocka - nie jest tu załatwione.

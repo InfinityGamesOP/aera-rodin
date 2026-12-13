@@ -220,4 +220,4 @@ jobs:
           TAG="aera-rodin-$(date -u +%Y%m%d-%H%M)"
           gh release create "$TAG" release/vendor_boot.img release/vendor_boot.img.sha256 \
             --repo "$GITHUB_REPOSITORY" --title "AERA Recovery rodin $TAG" \
-            --notes "Nieoficjalny build AERA (manifest ${MANIFEST_BRANCH}) dla POCO X7 Pro (rodin). Obraz vendor_boot nie jest podpisany kluczem OEM. Użyj vendor_boot.img i vbmeta.img z tej samej wersji ROM-u. Jeśli AVB nie jest już wyłączone w vbmeta, wykonaj: fastboot --disable-verity --disable-verification --slot=all flash vbmeta vbmeta.img. To wyłącza AVB. Zrób kopię oryginalnych obrazów."
+            --notes "Nieoficjalny build AERA (manifest ${MANIFEST_BRANCH}) dla POCO X7 Pro (rodin). Znany problem: build aera-16.0 uruchamia bootloop na crDroid 17.0/API 37; nie flashuj go na tej konfiguracji, dopóki nie będzie zgodnych źródeł. Obraz vendor_boot nie jest podpisany kluczem OEM. Użyj vendor_boot.img i vbmeta.img z tej samej wersji ROM-u. Jeśli AVB nie jest już wyłączone w vbmeta, wykonaj: fastboot --disable-verity --disable-verification --slot=all flash vbmeta vbmeta.img. To wyłącza AVB. Zrób kopię oryginalnych obrazów."
