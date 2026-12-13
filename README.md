@@ -7,33 +7,34 @@ Nie flashuj pliku `vendor_boot_aera_raw.img` ze starszych buildów - nie jest ko
 
 ## Użycie
 1. Wgraj całą zawartość tego folderu do własnego repo na GitHubie.
-2. Pobierz Fastboot ROM tej samej wersji HyperOS, którą masz na telefonie, wyciągnij `images/vendor_boot.img`,
-   spakuj `xz -9 vendor_boot.img` i wrzuć jako `stock/vendor_boot.img.xz` (albo podaj link przy uruchomieniu).
+2. Pobierz dokładnie ten sam build ROM-u, który jest zainstalowany na telefonie. Dla crDroid użyj
+   `vendor_boot.img` i `vbmeta.img` z tego samego pakietu crDroid; nie mieszaj obrazów HyperOS i crDroid.
+   `vendor_boot.img` możesz spakować `xz -9` i umieścić jako `stock/vendor_boot.img.xz` albo podać link
+   w polu `stock_vendor_boot_url`.
 3. Actions -> "Build AERA Recovery (POCO X7 Pro / rodin)" -> Run workflow.
 4. Wynik: artefakt `AERA-rodin-vendor_boot` oraz GitHub Release.
 
 ## Testowanie / flashowanie
-Najpierw zachowaj stockowe `vendor_boot.img` oraz `vbmeta.img` z dokładnie tej samej wersji
-HyperOS, co system w telefonie. Odblokuj bootloader i uruchom bootloader fastboot. Sprawdź
-aktywny slot:
+Zachowaj oryginalne `vendor_boot.img` i `vbmeta.img` z dokładnie tej samej wersji ROM-u co system
+w telefonie. Odblokuj bootloader i uruchom bootloader fastboot. Sprawdź aktywny slot:
 
     fastboot getvar current-slot
 
-Flashuj tylko `vendor_boot.img` z artefaktu lub Release tego buildu na slot wskazany przez
-polecenie (przykład dla slotu `a`):
+Obraz AERA ma footer AVB bez podpisu OEM. Jeśli AVB weryfikuje partycję, samo flashowanie
+`vendor_boot.img` nie wystarczy — najpierw użyj **pasującego `vbmeta.img` z tego samego ROM-u**
+i wyłącz w nim weryfikację:
 
-    fastboot flash vendor_boot_a vendor_boot.img
+    fastboot --disable-verity --disable-verification --slot=all flash vbmeta vbmeta.img
+
+Następnie flashuj obraz z artefaktu:
+
+    fastboot --slot=all flash vendor_boot vendor_boot.img
     fastboot reboot recovery
 
-Dla slotu `b` użyj `vendor_boot_b`. Nie flashuj obu slotów w ciemno. Jeśli urządzenie nie
-uruchomi recovery lub systemu, przywróć stockowy obraz na tym samym slocie. Wyłączenie
-weryfikacji AVB może być wymagane na niektórych konfiguracjach; tylko jeśli jest potrzebne,
-użyj pasującego stockowego vbmeta:
-
-    fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
-
-Nie używaj vbmeta z innej wersji systemu. Operacje fastboot i flashowanie wykonujesz na własne
-ryzyko; brak testu na fizycznym urządzeniu oznacza, że działanie recovery nie jest potwierdzone.
+Nie używaj `vbmeta.img` z innej wersji systemu. Wyłączenie AVB obniża ochronę rozruchu. Jeśli
+urządzenie nie uruchomi recovery lub systemu, przywróć oryginalne `vendor_boot.img` i `vbmeta.img`
+z tej samej wersji ROM-u. Działanie recovery na fizycznym urządzeniu pozostaje niepotwierdzone,
+dopóki nie przejdzie testu na telefonie.
 
 ## Co jest zweryfikowane, a co nie
 - Zweryfikowane: testy jednostkowe łączenia recovery CPIO oraz zachowanie plików z rzeczywistych

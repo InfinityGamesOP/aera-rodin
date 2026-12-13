@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       stock_vendor_boot_url:
-        description: "Link do STOCKOWEGO vendor_boot.img (.img/.xz/.gz). Puste = plik stock/vendor_boot.img[.xz|.gz] z repo"
+        description: "Link do vendor_boot.img z dokładnie tej wersji ROM-u, która jest na telefonie (.img/.xz/.gz). Puste = stock/vendor_boot.img z repo"
         required: false
         default: ""
       manifest_branch:
@@ -190,6 +190,7 @@ jobs:
             echo "### AERA Recovery - rodin"
             echo "- vendor_boot.img: $(stat -c%s vendor_boot.img) B (partycja: $SIZE B)"
             echo "- SHA-256: \`$(cut -d' ' -f1 vendor_boot.img.sha256)\`"
+            echo "- AVB: obraz nie jest podpisany kluczem OEM; do flashowania użyj vbmeta z tego samego ROM-u i wyłącz w nim weryfikację."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Artefakty
@@ -219,4 +220,4 @@ jobs:
           TAG="aera-rodin-$(date -u +%Y%m%d-%H%M)"
           gh release create "$TAG" release/vendor_boot.img release/vendor_boot.img.sha256 \
             --repo "$GITHUB_REPOSITORY" --title "AERA Recovery rodin $TAG" \
-            --notes "Nieoficjalny build AERA (manifest ${MANIFEST_BRANCH}) dla POCO X7 Pro (rodin). Zrób kopię stockowego vendor_boot przed flashowaniem."
+            --notes "Nieoficjalny build AERA (manifest ${MANIFEST_BRANCH}) dla POCO X7 Pro (rodin). Obraz vendor_boot nie jest podpisany kluczem OEM. Użyj vendor_boot.img i vbmeta.img z tej samej wersji ROM-u. Przed flashowaniem obrazu wykonaj: fastboot --disable-verity --disable-verification --slot=all flash vbmeta vbmeta.img. To wyłącza AVB. Zrób kopię oryginalnych obrazów."
