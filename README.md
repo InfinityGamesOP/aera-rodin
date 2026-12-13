@@ -20,9 +20,11 @@ w telefonie. Odblokuj bootloader i uruchom bootloader fastboot. Sprawdź aktywny
 
     fastboot getvar current-slot
 
-Obraz AERA ma footer AVB bez podpisu OEM. Jeśli AVB weryfikuje partycję, samo flashowanie
-`vendor_boot.img` nie wystarczy — najpierw użyj **pasującego `vbmeta.img` z tego samego ROM-u**
-i wyłącz w nim weryfikację:
+Obraz AERA ma footer AVB bez podpisu OEM. Używaj `vbmeta.img` wyłącznie z dokładnie tego samego
+ROM-u co telefon. W dołączonym pakiecie crDroid `crDroidAndroid-17.0-20261206-rodin-v13.2.zip`
+flagi AVB w `vbmeta.img` wynoszą `3` (weryfikacja i verity wyłączone); jeśli właśnie ten build jest
+zainstalowany, nie musisz ponownie flashować vbmeta. Dla ROM-u, którego vbmeta nie ma wyłączonej
+weryfikacji, wykonaj przed flashowaniem AERA:
 
     fastboot --disable-verity --disable-verification --slot=all flash vbmeta vbmeta.img
 
