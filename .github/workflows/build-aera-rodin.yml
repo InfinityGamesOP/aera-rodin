@@ -157,9 +157,10 @@ jobs:
           [ -n "$LUNCH_OK" ] || { echo "::error::lunch nie znalazł celu (próbowano: $CANDIDATES)"; exit 1; }
           echo "Cel lunch: $LUNCH_OK"
 
-          # vendorbootimage does not build installed-files-root when no modules target root,
-          # but the recovery packaging rule unconditionally rsyncs this directory.
-          mkdir -p "$WORK/out/target/product/$DEVICE/root"
+          # vendorbootimage may leave the generic root ramdisk empty; recovery packaging
+          # rsyncs it before AERA writes magiskboot and the linker config into these directories.
+          mkdir -p "$WORK/out/target/product/$DEVICE/root/sbin" \
+            "$WORK/out/target/product/$DEVICE/root/linkerconfig"
           m -j"$(nproc --all)" vendorbootimage 2>&1 | tee "$WORK/build.log"
           exit "${PIPESTATUS[0]}"
 
