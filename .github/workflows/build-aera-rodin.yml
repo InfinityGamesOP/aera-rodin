@@ -170,7 +170,6 @@ jobs:
           BUILT="$OUT/vendor_boot.img"
           [ -f "$BUILT" ] || { echo "::error::Brak $BUILT"; ls -la "$OUT" || true; exit 1; }
           mkdir -p "$GITHUB_WORKSPACE/release"
-          cp "$BUILT" "$GITHUB_WORKSPACE/release/vendor_boot_aera_raw.img"
           python3 "$GITHUB_WORKSPACE/tools/repack_vendor_boot.py" \
             --stock "$WORK/stock/vendor_boot.img" --built "$BUILT" \
             --out "$GITHUB_WORKSPACE/release/vendor_boot.img" --mkbootimg "$MKBOOTIMG_DIR"
@@ -200,7 +199,6 @@ jobs:
           path: |
             release/vendor_boot.img
             release/vendor_boot.img.sha256
-            release/vendor_boot_aera_raw.img
 
       - name: Logi (także po błędzie)
         if: always()
